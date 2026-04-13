@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE — Tienda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- ── ESTILOS ── -->
+<link rel="stylesheet" href="./ecommerce/styles/Main.css">
+<link rel="stylesheet" href="./ecommerce/styles/pages.css">
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav>
+  <span class="nav-logo" onclick="navigate('home')">LUXE</span>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')"          id="nav-home" class="active">Inicio</a></li>
+    <li><a onclick="navigate('shop')"          id="nav-shop">Tienda</a></li>
+    <li><a onclick="filterCategory('hombre')">Hombre</a></li>
+    <li><a onclick="filterCategory('mujer')">Mujer</a></li>
+    <li><a onclick="filterCategory('accesorios')">Accesorios</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar..." oninput="handleSearch()">
+      <button>🔍</button>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛍 Carrito <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════ PAGE: HOME ════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Colección 2025</div>
+      <h1 class="hero-title">Lo que vistes<br><em>te define</em></h1>
+      <p class="hero-sub">Piezas únicas curadas para quienes entienden que el estilo es una forma de silencio elocuente.</p>
+      <button class="btn-primary" onclick="navigate('shop')">Explorar Colección</button>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Categorías</h2>
+    <p class="section-sub">Explora nuestra selección cuidada</p>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="filterCategory('hombre')">
+        <div class="cat-icon">👔</div>
+        <div class="cat-name">Hombre</div>
+        <div class="cat-count">12 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('mujer')">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">Mujer</div>
+        <div class="cat-count">14 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('accesorios')">
+        <div class="cat-icon">👜</div>
+        <div class="cat-name">Accesorios</div>
+        <div class="cat-count">8 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('calzado')">
+        <div class="cat-icon">👟</div>
+        <div class="cat-name">Calzado</div>
+        <div class="cat-count">10 productos</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--surface); border-top: 1px solid var(--border);">
+    <h2 class="section-title">Destacados</h2>
+    <p class="section-sub">Selección de la semana</p>
+    <div class="products-grid" style="max-width: 1100px; margin: 0 auto;" id="featured-grid"></div>
+  </section>
+
+</div>
+
+<!-- ════════ PAGE: SHOP ════════ -->
+<div id="page-shop" class="page">
+
+  <div class="breadcrumb">
+    <span onclick="navigate('home')">Inicio</span>
+    <span class="sep">/</span>
+    <span>Tienda</span>
+  </div>
+
+  <div class="shop-layout">
+
+    <aside class="filters-panel">
+      <div class="filter-title">Filtros</div>
+
+      <div class="filter-group">
+        <span class="filter-label">Categoría</span>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" value="hombre"     onchange="applyFilters()"> Hombre</label>
+          <label class="filter-option"><input type="checkbox" value="mujer"      onchange="applyFilters()"> Mujer</label>
+          <label class="filter-option"><input type="checkbox" value="accesorios" onchange="applyFilters()"> Accesorios</label>
+          <label class="filter-option"><input type="checkbox" value="calzado"    onchange="applyFilters()"> Calzado</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Precio máximo</span>
+        <input type="range" class="price-range" min="20" max="500" value="500" id="price-filter"
+               oninput="updatePriceDisplay(); applyFilters()">
+        <div class="price-display"><span>$20</span><span id="price-val">$500</span></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Valoración</span>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" value="4" onchange="applyFilters()"> ⭐⭐⭐⭐ y más</label>
+          <label class="filter-option"><input type="checkbox" value="3" onchange="applyFilters()"> ⭐⭐⭐ y más</label>
+        </div>
+      </div>
+
+      <button class="btn-filter" onclick="clearFilters()">Limpiar filtros</button>
+    </aside>
+
+    <div>
+      <div class="products-header">
+        <span class="products-count" id="products-count">0 productos</span>
+        <select class="sort-select" onchange="applySort(this.value)">
+          <option value="default">Ordenar por</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="rating">Mejor valorados</option>
+        </select>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════ PAGE: PRODUCT DETAIL ════════ -->
+<div id="page-detail" class="page">
+
+  <div class="breadcrumb" id="detail-breadcrumb"></div>
+
+  <div class="detail-layout">
+    <div class="detail-gallery">
+      <div class="detail-main-img" id="detail-main-img"></div>
+      <div class="detail-thumbs"   id="detail-thumbs"></div>
+    </div>
+    <div class="detail-info">
+      <div class="detail-category" id="detail-category"></div>
+      <h1 class="detail-name"      id="detail-name"></h1>
+      <div class="detail-rating">
+        <span class="stars"                                 id="detail-stars"></span>
+        <span style="font-size:0.78rem;color:var(--muted)" id="detail-reviews"></span>
+      </div>
+      <div class="detail-price"     id="detail-price"></div>
+      <div class="detail-price-old" id="detail-price-old"></div>
+      <hr class="detail-divider">
+      <div class="detail-label">Talla</div>
+      <div class="size-options" id="detail-sizes"></div>
+      <div class="detail-label">Cantidad</div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-display" id="qty-val">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-detail-add"  onclick="addCurrentToCart()">Agregar al carrito</button>
+      <button class="btn-detail-wish" onclick="toggleWishCurrentProduct()">♡ Guardar en deseos</button>
+      <div class="detail-features">
+        <div class="feature-item"><span class="feature-icon">🚚</span> Envío gratis en pedidos +$150</div>
+        <div class="feature-item"><span class="feature-icon">↩</span> Devoluciones gratis en 30 días</div>
+        <div class="feature-item"><span class="feature-icon">🔒</span> Pago seguro garantizado</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════ PAGE: CHECKOUT ════════ -->
+<div id="page-checkout" class="page">
+
+  <div class="checkout-layout">
+    <div class="checkout-form-panel">
+      <h2>Finalizar compra</h2>
+
+      <div class="form-section">
+        <div class="form-section-title">Datos personales</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text"  placeholder="Ana"></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="García"></div>
+          <div class="form-group full"><label>Email</label><input type="email" placeholder="ana@ejemplo.com"></div>
+          <div class="form-group full"><label>Teléfono</label><input type="tel" placeholder="+593 99 999 9999"></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Dirección de envío</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Dirección</label><input type="text" placeholder="Calle y número"></div>
+          <div class="form-group"><label>Ciudad</label><input type="text" placeholder="Guayaquil"></div>
+          <div class="form-group"><label>Código postal</label><input type="text" placeholder="090150"></div>
+          <div class="form-group full"><label>País</label>
+            <select><option>Ecuador</option><option>Colombia</option><option>Perú</option><option>México</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Pago</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Número de tarjeta</label><input type="text" placeholder="1234 5678 9012 3456"></div>
+          <div class="form-group"><label>Vencimiento</label><input type="text" placeholder="MM/AA"></div>
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="123"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-summary">
+      <h3>Resumen</h3>
+      <div id="checkout-items"></div>
+      <div id="checkout-totals"></div>
+      <button class="btn-place-order" onclick="placeOrder()">Confirmar pedido</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════ PAGE: SUCCESS ════════ -->
+<div id="page-success" class="page">
+  <div class="success-page">
+    <div class="success-icon">✅</div>
+    <h1>¡Pedido confirmado!</h1>
+    <p>Gracias por tu compra. Recibirás un email de confirmación en breve con los detalles de tu envío.</p>
+    <button class="btn-primary" onclick="navigate('home')">Seguir comprando</button>
+  </div>
+</div>
+
+<!-- ════════ CART OVERLAY ════════ -->
+<div class="cart-overlay" id="cart-overlay">
+  <div class="cart-backdrop" onclick="toggleCart()"></div>
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>Mi carrito</h2>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer"></div>
+  </div>
+</div>
+
+<!-- ════════ TOAST ════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════ SCRIPTS (orden importa) ════════ -->
+<script src="./ecommerce/js/App.js"></script>      <!-- state, products[], router, init -->
+<script src="./ecommerce/js/Products.js"></script> <!-- cards, renders, filtros, búsqueda -->
+<script src="./ecommerce/js/Cart.js"></script>     <!-- carrito, wishlist, checkout, toast -->
+</body>
+</html>

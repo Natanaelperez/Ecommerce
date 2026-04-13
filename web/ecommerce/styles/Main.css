@@ -1,0 +1,98 @@
+/* ══════════════════════════════════════
+   LUXE ECOMMERCE — main.css
+   Variables, reset, nav, layout global
+   ══════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f8f6f1;
+  --surface: #fff;
+  --text: #1a1a18;
+  --muted: #7a7a72;
+  --border: #e2dfd8;
+  --accent: #2c2c28;
+  --gold: #b8965a;
+  --danger: #c0392b;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 2px;
+  --transition: 0.22s ease;
+}
+
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 600;
+  letter-spacing: 0.12em; color: var(--text); text-decoration: none;
+  cursor: pointer;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; cursor: pointer;
+  transition: color var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.cart-btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 0.5rem 1.2rem; font-family: var(--font-body);
+  font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; border-radius: var(--radius);
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: background var(--transition);
+}
+.cart-btn:hover { background: var(--gold); }
+.cart-count {
+  background: var(--gold); color: #fff; border-radius: 50%;
+  width: 18px; height: 18px; font-size: 0.7rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 500;
+}
+.search-box {
+  display: flex; align-items: center;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.search-box input {
+  border: none; outline: none; padding: 0.4rem 0.8rem;
+  font-family: var(--font-body); font-size: 0.82rem;
+  background: transparent; color: var(--text); width: 180px;
+}
+.search-box button {
+  background: none; border: none; padding: 0.4rem 0.6rem;
+  cursor: pointer; color: var(--muted); font-size: 1rem;
+}
+
+/* ── BREADCRUMB ── */
+.breadcrumb { padding: 1rem 2rem; font-size: 0.78rem; color: var(--muted); max-width: 1280px; margin: 0 auto; }
+.breadcrumb span { cursor: pointer; transition: color var(--transition); }
+.breadcrumb span:hover { color: var(--text); }
+.breadcrumb .sep { margin: 0 0.4rem; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--accent); color: #fff; padding: 0.8rem 1.5rem;
+  border-radius: var(--radius); font-size: 0.82rem; z-index: 300;
+  transition: transform 0.3s ease; pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .search-box { display: none; }
+}
